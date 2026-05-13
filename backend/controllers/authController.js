@@ -6,7 +6,7 @@ const { createLog } = require('./logController');
 // Helper function to get token
 const sendTokenResponse = (user, statusCode, res) => {
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET || 'secret123', {
-        expiresIn: process.env.JWT_EXPIRE || '30d',
+        expiresIn: process.env.JWT_EXPIRE || '24h',
     });
 
     res.status(statusCode).json({

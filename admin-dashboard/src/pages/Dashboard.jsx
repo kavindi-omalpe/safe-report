@@ -4,7 +4,7 @@ import axios from 'axios';
 import { io } from 'socket.io-client';
 import {
     LogOut, Activity, AlertCircle, CheckCircle, MapPin,
-    Users, FileText, Settings, Bell, Search, TrendingUp,
+    Users, FileText, Settings, Bell, TrendingUp,
     Clock, Plus, Filter, Download, MoreVertical, LayoutDashboard,
     History, ShieldCheck, ChevronRight, Menu, X
 } from 'lucide-react';
@@ -26,7 +26,7 @@ export default function Dashboard() {
     const [selectedMedia, setSelectedMedia] = useState(null);
     const [user, setUser] = useState(JSON.parse(localStorage.getItem('user')));
     const [sidebarOpen, setSidebarOpen] = useState(false);
-    const [globalSearch, setGlobalSearch] = useState('');
+
     const navigate = useNavigate();
     const token = localStorage.getItem('token');
 
@@ -299,18 +299,7 @@ export default function Dashboard() {
                         </h2>
                     </div>
 
-                    <div className="hidden lg:flex items-center space-x-8 flex-1 max-w-3xl px-12">
-                        <div className="relative w-full group">
-                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 group-focus-within:text-red-500 transition-colors" />
-                            <input
-                                type="text"
-                                value={globalSearch}
-                                onChange={(e) => setGlobalSearch(e.target.value)}
-                                placeholder="Search reports, users, or locations..."
-                                className="w-full bg-[#F3F6F9] border-none rounded-2xl py-3 pl-12 pr-4 text-sm font-medium focus:ring-2 focus:ring-red-500/10 placeholder:text-gray-400 placeholder:font-bold"
-                            />
-                        </div>
-                    </div>
+
 
                     <div className="flex items-center space-x-3 lg:space-x-5">
                         <button
@@ -494,19 +483,7 @@ export default function Dashboard() {
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-gray-50">
-                                            {complaints.filter(c => 
-                                                c.title?.toLowerCase().includes(globalSearch.toLowerCase()) ||
-                                                c.description?.toLowerCase().includes(globalSearch.toLowerCase()) ||
-                                                c.location?.address?.toLowerCase().includes(globalSearch.toLowerCase()) ||
-                                                c.user?.name?.toLowerCase().includes(globalSearch.toLowerCase()) ||
-                                                c._id?.toLowerCase().includes(globalSearch.toLowerCase())
-                                            ).length > 0 ? complaints.filter(c => 
-                                                c.title?.toLowerCase().includes(globalSearch.toLowerCase()) ||
-                                                c.description?.toLowerCase().includes(globalSearch.toLowerCase()) ||
-                                                c.location?.address?.toLowerCase().includes(globalSearch.toLowerCase()) ||
-                                                c.user?.name?.toLowerCase().includes(globalSearch.toLowerCase()) ||
-                                                c._id?.toLowerCase().includes(globalSearch.toLowerCase())
-                                            ).map((c) => (
+                                            {complaints.length > 0 ? complaints.map((c) => (
                                                 <tr key={c._id} className="hover:bg-gray-50/50 transition-all group">
                                                     <td className="px-10 py-8 whitespace-nowrap text-sm font-black text-gray-900 tracking-tight">
                                                         #ACC-{c._id.slice(-4).toUpperCase()}
@@ -609,8 +586,8 @@ export default function Dashboard() {
                         </>
                     )}
 
-                    {activeTab === 'users' && <UsersComponent searchTerm={globalSearch} />}
-                    {activeTab === 'reports' && <ReportsComponent searchTerm={globalSearch} />}
+                    {activeTab === 'users' && <UsersComponent />}
+                    {activeTab === 'reports' && <ReportsComponent />}
                     {activeTab === 'settings' && <SettingsComponent onUserUpdate={handleUserUpdate} />}
                 </div>
             </main>
