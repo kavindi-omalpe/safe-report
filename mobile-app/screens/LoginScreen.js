@@ -90,9 +90,7 @@ export default function LoginScreen({ navigation }) {
                             onChangeText={setPassword}
                         />
 
-                        <TouchableOpacity style={styles.forgotPassword}>
-                            <Text style={styles.forgotPasswordText}>{t('forgot_password')}</Text>
-                        </TouchableOpacity>
+                        
 
                         <TouchableOpacity style={styles.button} onPress={handleLogin} disabled={loading}>
                             {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>{t('sign_in')}</Text>}

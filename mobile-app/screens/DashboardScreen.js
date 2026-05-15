@@ -129,7 +129,7 @@ export default function DashboardScreen({ navigation }) {
                                     </View>
                                     <View style={{ flex: 1, marginLeft: 12 }}>
                                         <Text style={styles.trackingTitle}>{t('en_route') || 'Responders En Route'}</Text>
-                                        <Text style={styles.trackingSub}>{t('track_on_map') || 'Tap to track on map'}</Text>
+                                        
                                     </View>
                                     <Ionicons name="map" size={24} color="#fff" />
                                 </TouchableOpacity>
@@ -165,7 +165,7 @@ export default function DashboardScreen({ navigation }) {
                                 </View>
                                 <View style={{ marginLeft: 12 }}>
                                     <Text style={styles.reportCardTitle}>{t('emergency_help') || 'Emergency Help'}</Text>
-                                    <Text style={styles.reportCardSub}>{t('quick_call_assistance') || 'Call Police, Ambulance or Fire'}</Text>
+                                    
                                 </View>
                             </View>
                             <Ionicons name="chevron-forward" size={24} color="#fff" />

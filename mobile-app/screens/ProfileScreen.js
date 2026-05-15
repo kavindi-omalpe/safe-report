@@ -128,14 +128,7 @@ export default function ProfileScreen({ navigation }) {
                     <Text style={styles.logoutBtnText}>{t('logout')}</Text>
                 </TouchableOpacity>
 
-                {/* Footer */}
-                <View style={styles.footer}>
-                    <Text style={styles.versionText}>Safe Report App {t('version')} 2.4.1</Text>
-                    <View style={styles.footerLinks}>
-                        <TouchableOpacity><Text style={styles.footerLinkText}>{t('terms_service')}</Text></TouchableOpacity>
-                        <TouchableOpacity><Text style={styles.footerLinkText}>{t('privacy_policy')}</Text></TouchableOpacity>
-                    </View>
-                </View>
+                
 
             </ScrollView>
 
